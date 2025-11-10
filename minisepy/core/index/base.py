@@ -12,7 +12,7 @@ class MiniIndexer(ABC):
     def __init__(self, name: str):
         self.name = name
         self.index = None
-
+        
     @abstractmethod
     def build(self, collection: DocumentCollection) -> None:
         pass

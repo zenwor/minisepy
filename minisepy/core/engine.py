@@ -70,7 +70,7 @@ class MiniSearchEngine:
         module = __import__(module_name, fromlist=[class_name])
         return getattr(module, class_name)
     
-    def search(self, query: str, index_name: str, ranker_name: str, top_k: int = 10, require_all_terms: bool = True):
+    def search(self, query: str, index_name: str, ranker_name: str, top_k: int = 10):
         if self._dirty:
             log.warning("SearchEngine has pending changes. Call realize() first.")
             self.realize()
@@ -84,44 +84,8 @@ class MiniSearchEngine:
         indexer = self.components[index_name]
         ranker = self.components[ranker_name]
         
-        # Preprocess query into list of terms (wildcards preserved)
-        query_terms = indexer.preprocess_query(query)
-
-        if not query_terms:
-            return []
-
-        # Search for each term separately
-        term_results = {}
-        for term in query_terms:
-            res = indexer.search(term)
-            term_results[term] = res
-        
-        # Aggregate results based on require_all_terms flag
-        if require_all_terms and len(query_terms) > 1:
-            doc_sets = [set(term_results[term].keys()) for term in query_terms]
-            common_docs = set.intersection(*doc_sets) if doc_sets else set()
-            
-            # Build final result with matched terms from all query terms
-            indexer_result = {}
-            for doc_id in common_docs:
-                matched_terms = set()
-                for term in query_terms:
-                    matched_terms.update(term_results[term][doc_id])
-                indexer_result[doc_id] = matched_terms
-        else:
-            indexer_result = {}
-            for term in query_terms:
-                for doc_id, matched in term_results[term].items():
-                    indexer_result.setdefault(doc_id, set()).update(matched)
-        
-        # Determine doc_ids and matched_terms per doc
-        doc_ids = list(indexer_result.keys()) if indexer_result else []
-        matched_terms_per_doc = indexer_result if indexer_result else None
-
-        if not doc_ids:
-            return []
-
-        # Rank results
+        # Search and rank        
+        doc_ids, matched_terms_per_doc = indexer.search(query)
         ranked_results = ranker.rank(
             query,
             doc_ids,

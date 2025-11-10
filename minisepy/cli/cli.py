@@ -128,7 +128,6 @@ class MiniCLI(App):
                 index_name, 
                 ranker_name, 
                 top_k=10,
-                require_all_terms=True  # AND
             )
             
             # Display results
@@ -142,7 +141,8 @@ class MiniCLI(App):
                     doc = self.engine.collection[doc_id]
                     output_lines.append(f"{rank}. [{score:.4f}] {doc.title}")
                     output_lines.append(f"   ...{snippet}...")
-                    output_lines.append(f"   Matched terms: {', '.join(sorted(matched_terms_per_doc.get(doc_id, [])))}")
+                    if matched_terms_per_doc is not None:
+                        output_lines.append(f"   Matched terms: {', '.join(sorted(matched_terms_per_doc.get(doc_id, [])))}")
                     output_lines.append("")
                 widget.update("\n".join(output_lines))
         
