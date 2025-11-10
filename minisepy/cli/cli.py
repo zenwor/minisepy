@@ -135,7 +135,6 @@ class MiniCLI(App):
             if not results:
                 widget.update(f"No results found for: '{query}'\n(All query terms must match)")
             else:
-                # Format results with snippets
                 output_lines = []
                 for rank, (doc_id, score, snippet) in enumerate(results, start=1):
                     doc = self.engine.collection[doc_id]
