@@ -3,8 +3,9 @@ from typing import List, Optional
 
 
 class Document:
-    def __init__(self, content: str, title: Optional[str] = None, doc_id: Optional[int] = None):
-        self.content = content
+    def __init__(self, content: str, title: Optional[str] = None, doc_id: Optional[int] = None, original_content: Optional[str] = None):
+        self.content = content  # Preprocessed content for indexing
+        self.original_content = original_content or content  # Original text for snippets
         self.title = title
         self.id = doc_id
 
@@ -14,7 +15,7 @@ class Document:
         if not path.is_file():
             raise FileNotFoundError(f"No such file: {file_path}")
         content = path.read_text(encoding="utf-8")
-        return cls(content=content, title=path.name, doc_id=doc_id)
+        return cls(content=content, title=path.name, doc_id=doc_id, original_content=content)
 
     def __repr__(self):
         return f"Document(id={self.id}, title={self.title})"

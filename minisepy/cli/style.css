@@ -1,0 +1,137 @@
+/* Textual TUI CSS for MiniSePy */
+/* --- Screen --- */
+Screen { 
+    background: #727070;
+}
+/* --- Header & Footer --- */
+Header {
+    background: #727070;
+    color: #E7E8EC;
+    text-style: bold;
+}
+Footer {
+    background: #727070;
+    color: #9BA1B2;
+}
+/* --- Title --- */
+.title { 
+    content-align: center top; 
+    background: #727070;
+    color: #F7F8F8;
+    text-style: bold;
+    margin: 0 0 1 0;       /* small gap below title */
+    padding: 0;
+    height: auto;
+}
+/* --- Main panel --- */
+#main-panel {
+    width: 60%;
+    height: auto;
+    padding: 1 2;
+    border: round white;
+    layout: vertical;        /* stack children vertically */
+    align: center top;       /* horizontal center, top-aligned vertically */
+}
+/* --- Mode panels (INDEX | RANK) --- */
+#mode-panels {
+    height: 5;               /* fixed height to contain buttons */
+    margin: 0 0 1 0;         /* small gap below mode panels */
+}
+/* --- Columns --- */
+#index-panel, #rank-panel {
+    layout: vertical;
+    width: 49%;
+    align: left top;
+    padding: 0;
+    margin: 0;
+}
+/* --- Column labels --- */
+.mode-label {
+    color: #9BA1B2;
+    text-style: bold;
+    margin: 0 0 0 0;         /* no gap - tight spacing */
+    height: 1;
+}
+
+/* --- Buttons --- */
+.button-bar {
+    layout: horizontal;
+    padding: 0;
+    margin: 0;
+    height: 3;
+}
+Button {
+    margin: 0 1 0 0;         /* small horizontal gap between buttons */
+    min-width: 12;
+    height: 3;
+    background: #727070;
+    color: #E7E8EC;
+    border: tall #9BA1B2;
+}
+Button:hover {
+    background: #9BA1B2;
+    color: #F7F8F8;
+    border: tall #F7F8F8;
+}
+Button:focus {
+    background: #727070;     /* same as default - no focus effect */
+    color: #E7E8EC;
+    border: tall #9BA1B2;
+}
+Button.selected {
+    background: #9BA1B2;
+    color: #F7F8F8;
+    border: tall #F7F8F8;
+    text-style: bold;
+}
+Button.selected:focus {
+    background: #9BA1B2;     /* keep selected style when focused */
+    color: #F7F8F8;
+    border: tall #F7F8F8;
+    text-style: bold;
+}
+
+
+/* --- Query input --- */
+Input {
+    width: 100%;
+    height: 3;
+    margin: 0;
+    padding: 0 1;
+    background: #727070;
+    border: tall #9BA1B2;
+    color: #E7E8EC;
+}
+Input:focus {
+    border: tall #F7F8F8;
+    background: #9BA1B2;
+}
+/* --- Results/output --- */
+#results { 
+    width: 100%;
+    min-height: 12;
+    padding: 1;
+    margin: 1 0 0 0;         /* small top gap */
+    overflow: auto;
+    border: tall #9BA1B2;
+    background: #727070;
+    color: #E7E8EC;
+}
+.root-container {
+    height: 100%;
+    width: 100%;
+    layout: vertical;
+    align: center middle;    /* center both horizontally and vertically */
+    padding: 0;
+    margin: 0;
+}
+
+#status-bar {
+    width: 100%;
+    height: 1;
+    margin: 1 0 0 0;
+    padding: 0 1;
+    background: #727070;
+    color: #9BA1B2;
+    text-style: bold;
+}

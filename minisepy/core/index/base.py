@@ -1,5 +1,3 @@
-# minisepy/core/index/base.py
-
 from abc import ABC, abstractmethod
 from typing import Any
 from minisepy.data import DocumentCollection
@@ -22,12 +20,10 @@ class MiniIndexer(ABC):
     @abstractmethod
     def search(self, query: str, **kwargs) -> Any:
         pass
-
-    def save(self, path: str) -> None:
-        raise NotImplementedError(f"{self.__class__.__name__} does not implement save()")
-
-    def load(self, path: str) -> None:
-        raise NotImplementedError(f"{self.__class__.__name__} does not implement load()")
-
+    
+    @abstractmethod
+    def preprocess_query(self, query: str) -> str:
+        pass
+    
     def __repr__(self):
         return f"<MiniIndexer name={self.name}, built={self.index is not None}>"

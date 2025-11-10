@@ -38,8 +38,17 @@ class InvertedIndex(MiniIndexer):
                     result |= docs
                 op = None
 
-        return result
+        # return a dict: doc_id -> matched terms
+        doc_matches = {doc_id: set() for doc_id in result}
+        for tok in tokens:
+            if tok in {"AND", "OR", "NOT"}:
+                continue
+            term_docs = get_docs(tok)
+            for doc_id in term_docs & result:
+                doc_matches[doc_id].add(tok.lower())
+        return doc_matches
 
-    def __repr__(self):
-        lines = [f"{term} -> {sorted(list(docs))}" for term, docs in self.index.items()]
-        return "\n".join(lines)
+    def preprocess_query(self, query: str) -> str:
+        tokens = word_tokenize(query)
+        cleaned_tokens = [t.lower() for t in tokens if t.isalpha() and t.lower() not in STOPWORDS_EN]
+        return " ".join(cleaned_tokens)
