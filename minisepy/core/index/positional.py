@@ -8,11 +8,12 @@ class PositionalIndex(MiniIndexer):
         self.index = defaultdict(lambda: defaultdict(lambda: {'positions': [], 'freq': 0}))
         
     def _tokenize(self, text: str):
-        return re.findall(r'\w+', text.lower())
+        cleaned = re.sub(r"[“”‘’—–\-]", " ", text.lower())
+        return re.findall(r"[a-z]+", cleaned)
 
     def build(self, collection):
         for doc in collection.documents:
-            tokens = self._tokenize(doc.content)
+            tokens = self._tokenize(doc.original_content)
             for pos, term in enumerate(tokens):
                 self.index[term][doc.id]['positions'].append(pos)
                 self.index[term][doc.id]['freq'] += 1

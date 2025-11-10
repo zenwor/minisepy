@@ -60,6 +60,7 @@ class MiniSearchEngine:
             inst = cls()
             inst.build(self.collection)
             self.components[name] = inst
+            
         for name in self.rankers:
             log.info(f"Using ranking: {name}")
             cls = self._import_class(RANK_MODULES[name])
