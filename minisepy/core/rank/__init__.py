@@ -1,0 +1,1 @@
+RANK_METHODS = ("jaccard", "cosine")

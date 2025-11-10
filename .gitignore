@@ -1,0 +1,2 @@
+# venv is supposed to be built on user-side
+.venv
