@@ -1,2 +1,18 @@
 # venv is supposed to be built on user-side
 .venv
+corpus_data
+
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+
+venv/
+.env/
+.venv/
+
+.DS_Store
+Thumbs.db

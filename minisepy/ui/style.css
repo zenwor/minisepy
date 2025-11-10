@@ -1,0 +1,28 @@
+.title {
+    background: rgb(30,30,70);
+    color: white;
+    text-align: center;
+    height: 3;
+}
+
+.button-bar {
+    background: rgb(40,40,60);
+    height: 3;
+    align: center middle;
+}
+
+Button {
+    margin: 1;
+    width: 14;
+}
+
+.label {
+    padding: 1;
+}
+
+#results {
+    border: solid grey;
+    padding: 1;
+    height: auto;
+    overflow: auto;
+}

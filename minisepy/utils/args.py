@@ -2,8 +2,9 @@ import argparse
 
 from minisepy.core.index import INDEX_METHODS
 from minisepy.core.rank import RANK_METHODS
+from minisepy.data import CORPUS_LIST
 
-def parse_args():
+def std_parse_args():
     parser = argparse.ArgumentParser(
         description="mini search engine.py"
     )
@@ -12,7 +13,8 @@ def parse_args():
         "--corpus",
         type=str,
         required=True,
-        help="Path to the folder containing text documents."
+        choices=CORPUS_LIST,
+        help="Corpus to download."
     )
 
     parser.add_argument(
